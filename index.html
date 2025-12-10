@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="description" content="GMG Electric LLC in Hillsborough, NJ provides reliable residential and commercial electrical services, including repairs, installations, panel upgrades, and emergency support. No job is too small!">
+        <meta name="author" content="Giulia Cicciari">
+        <title>Scrolling Nav - Start Bootstrap Template 5.3.7</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+        <!-- Bootstrap v5.3.7 -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">        
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Sofia+Sans:ital,wght@0,1..1000;1,1..1000&display=swap" rel="stylesheet">
+
+        <!-- Custom styles -->
+        <style>
+            /* Keep existing look */
+            body { font-family: 'Sofia Sans', sans-serif; }
+
+            /* Services tweaks */
+            #services { background-color: #111; color: #fff; position: relative; }
+
+            /* --- Plug + Outlet (full width INSIDE the column) --- */
+            .plug-animation-container {
+                position: relative;
+                width: 100%;
+                height: 110px;
+                margin-bottom: 1rem;
+                overflow: visible;
+            }
+
+            /* Plug: starts fully left of the column */
+            .plug {
+                position: absolute;
+                left: 0;
+                top: 36px;
+                width: 60px;
+                height: 36px;
+                background: #fff;
+                border-radius: 6px;
+                border: 4px solid #222;
+                box-sizing: border-box;
+                z-index: 3;
+            }
+            .plug::before, .plug::after {
+                content: "";
+                position: absolute;
+                top: 10px;
+                width: 6px;
+                height: 14px;
+                background: #222;
+                border-radius: 2px;
+            }
+            /* prongs positioned facing right */
+            .plug::after { right: -14px; } 
+            .plug::before { right: -28px; }
+
+            /* Outlet: anchored to the right edge of the same column */
+            .outlet {
+                position: absolute;
+                right: 0;
+                top: 18px;
+                width: 76px;
+                height: 76px;
+                background: #fff;
+                border-radius: 10px;
+                border: 4px solid #222;
+                box-sizing: border-box;
+                z-index: 2;
+            }
+            .outlet::before, .outlet::after {
+                content: "";
+                position: absolute;
+                top: 22px;
+                width: 10px;
+                height: 20px;
+                background: #222;
+                border-radius: 3px;
+            }
+            .outlet::before { left: 18px; }
+            .outlet::after  { right: 18px; }
+
+            
+
+            /* When plugged, give outlet a glow */
+            .outlet.glow { box-shadow: 0 0 22px rgba(255, 215, 0, 0.95); }
+
+            /*
+             Animation logic:
+             - plug travels from left to a computed 'connect' point:
+               connectLeft = 100% (column width) - outletWidth - marginGap
+             - we pause at connection and then return
+            */
+            @keyframes plugToOutlet {
+                0%   { left: 0; }
+                55%  { left: calc(100% - 76px - 14px); } /* reach connection */
+                70%  { left: calc(100% - 76px - 14px); } /* pause connected */
+                100% { left: 0; }
+            }
+
+            .plug { animation: plugToOutlet 3.2s ease-in-out infinite; }
+
+            /* Respect reduced motion */
+            @media (prefers-reduced-motion: reduce) {
+                .plug { animation: none; left: 0; }
+                .lightbulb-icon { animation: none; opacity: 1; }
+            }
+
+            /* Small-screen tuning */
+            @media (max-width: 480px) {
+                .plug { width: 52px; height: 30px; top: 36px; }
+                .plug::before { right: -24px; } .plug::after { right: -10px; }
+                .outlet { width: 64px; height: 64px; top: 18px; }
+                /* updated connection calc for mobile */
+                @keyframes plugToOutlet {
+                    0%   { left: 0; }
+                    55%  { left: calc(100% - 64px - 12px); }
+                    70%  { left: calc(100% - 64px - 12px); }
+                    100% { left: 0; }
+                }
+            }
+        </style>
+        <link href="custom.css" rel="stylesheet">
+    </head>
+    <body id="page-top">
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" id="mainNav">
+          <!-- Breadcrumb placeholder -->
+
+
+            <div class="container px-4">
+                <a class="navbar-brand" href="#page-top">GMG Electric LLC</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#Gallery">Gallery</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#Reviews">Reviews</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#FAQ">FAQ</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                        <li class="nav-item dropdown">
+               <a class="nav-link dropdown-toggle" href="#" id="resourcesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        Resources
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="resourcesDropdown">
+        <li><a class="dropdown-item" href="https://www.ready.gov/power-outages" target="_blank">Power Outage Prep</a></li>
+        <li><a class="dropdown-item" href="https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage.html?srsltid=AfmBOoqQybfck-JevRYZiutEDPqIjJ6K286ANsJBPRYjmjPvjfK7DQd0" target="_blank">Outage Guide</a></li>
+        <li><a class="dropdown-item" href="https://www.nfpa.org/education-and-research/home-fire-safety/electrical-safety-in-the-home" target="_blank">Electrical Safety Tips</a></li>
+    </ul>
+</li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <nav aria-label="breadcrumb" class="bg-dark py-2">
+  <ol class="breadcrumb mb-0 container">
+    <li class="breadcrumb-item"><a href="#page-top" class="text-white text-decoration-none">Home</a></li>
+    <li class="breadcrumb-item active text-white" id="breadcrumb-current" aria-current="page">Home</li>
+  </ol>
+</nav>
+
+        <!-- Header -->
+        <header class="position-relative text-white text-center" style="height: 500px;">
+            <img src="GMG.png" class="w-100 h-100 object-fit-cover" alt="GMG Electric">
+            <div class="position-absolute top-50 start-50 translate-middle">
+            </div>    
+   
+
+        </header>
+
+        <!-- About section -->
+
+
+        <section class="bg-dark pt-5 mb-5" id="about">
+            <div class="container px-4">
+                <div class="row gx-4 justify-content-center">
+                    <div class="col-lg-8">
+                        <h2>About Us</h2>
+                        <p class="lead">Founded and proudly owned by <strong>Luigi Cicciari</strong> in Hillsborough, NJ, 
+                          <strong>GMG Electric</strong> has been providing reliable, high-quality electrical services to 
+                         both residential and commercial clients throughout Central New Jersey. Our team is dedicated to 
+                         safety, efficiency, and excellence in every project we take on.</p>
+                        <p class="lead"> From simple repairs and installations to full electrical panel upgrades and custom wiring projects, 
+      we ensure that every job is completed on time and to the highest standards. At GMG Electric, we 
+      combine professional expertise with a personal touch, treating every client like part of the family.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services section (animation placed INSIDE the column) -->
+        <section class="bg-dark" id="services">
+            <div class="container px-4">
+                <div class="row gx-4 justify-content-center">
+                    <div class="col-lg-8 position-relative">
+                        
+
+                        <!-- PLUG + OUTLET ANIMATION: full-width inside the col-lg-8 -->
+                        <div class="plug-animation-container mb-4" aria-hidden="true">
+                            <div class="plug" role="presentation"></div>
+                            <div class="outlet" role="presentation" aria-hidden="true"></div>
+                        </div>
+                        <h2 class="text-white">Services we offer</h2>
+
+                        
+
+                        <p class="lead text-white">GMG Electric offers a full range of residential electrical services tailored to meet the needs of homeowners. Whether you’re looking to upgrade your electrical panel, install or repair outlets and switches, or add new lighting fixtures, our team brings years of experience and a commitment to quality and affordability. We also provide emergency services, giving you reliable support when unexpected electrical issues arise. With a strong focus on customer satisfaction and clear communication, GMG Electric strives to deliver safe, efficient, and long-lasting solutions.</p>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery section -->
+        <section class="bg-dark py-5" id="Gallery">
+            <div class="container" style="max-width: 700px;">
+                <div id="carouselExample" class="carousel slide">
+                    <div class="carousel-inner">
+                        <h3 style="text-align: center;">Projects We've Powered!</h3>
+                        <div class="carousel-item active">
+                            <img src="light.jpg" class="d-block w-100" alt="...">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="Trench.jpg" class="d-block w-100" alt="...">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="Galleryone.jpg" class="d-block w-100" alt="...">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="whitelit.jpg" class="d-block w-100" alt="...">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="ladder.jpg" class="d-block w-100" alt="...">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="hot.jpg" class="d-block w-100" alt="...">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="bath.jpg" class="d-block w-100" alt="...">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="white.jpg" class="d-block w-100" alt="...">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="ladder.jpg" class="d-block w-100" alt="...">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="wood.jpg" class="d-block w-100" alt="...">
+                        </div>
+                    </div>
+
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials section-->
+        <section class="bg-dark" id="Reviews">
+            <div class="container px-4">
+                <h2 class="text-white text-center mb-4">Reviews</h2>
+                <div class="row g-4">
+                    <!-- Review cards (kept as your original content) -->
+                    <div class="col-md-6">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">Alex T.</h5>
+                                <div class="star-rating mb-2 reveal-stars">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="card-text">"Luigi was awesome, price was very good and works well. I would use him again!"</p>
+                            </div>
+                        </div>
+                    </div>
+
+                   
+
+                    <div class="col-md-6">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">Lena R.</h5>
+                                <div class="star-rating mb-2 reveal-stars">
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="card-text">"The GMG electrician was professional and curtious. He clearly explained what the job entailed and what the cost would be before he started the work. He was honest and very helpful in advising the process and costs for other needed jobs in the house. I highly recommend the GMG Electrician Company."</p>
+                            </div>
+                        </div>
+                    </div>
+
+
+                     
+                     <div class="col-md-6">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">Howie S.</h5>
+                                <div class="star-rating mb-2 reveal-stars">
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="card-text">"The personnel were polite and professional, and the work was completed quickly and neatly. I would hire them again."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                       <div class="col-md-6">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">Bruce P.</h5>
+                                <div class="star-rating mb-2 reveal-stars">
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="card-text">"Expert and professional service! I really enjoyed the work ethic, promptness, and courtesy. GREAT JOB! Will use them again. Don’t hesitate to call them."</p>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+            </div>
+        </section>
+<!-- String Lights Separator -->
+<div class="string-light-divider d-flex justify-content-center py-4">
+    <div class="string-lights d-flex justify-content-center">
+     
+        <div class="light-bulb yellow"></div>
+        <div class="light-bulb yellow"></div>
+        <div class="light-bulb yellow"></div>
+        <div class="light-bulb yellow"></div>
+        <div class="light-bulb yellow"></div>
+        <div class="light-bulb yellow"></div>
+          <div class="light-bulb yellow"></div>
+            <div class="light-bulb yellow"></div>
+              <div class="light-bulb yellow"></div>
+                <div class="light-bulb yellow"></div>
+                  <div class="light-bulb yellow"></div>
+                    <div class="light-bulb yellow"></div>
+                      <div class="light-bulb yellow"></div>
+                        <div class="light-bulb yellow"></div>
+        <div class="light-bulb yellow"></div>
+        <div class="light-bulb yellow"></div>
+        <div class="light-bulb yellow"></div>
+        <div class="light-bulb yellow"></div>
+        <div class="light-bulb yellow"></div>
+        <div class="light-bulb yellow"></div>
+        <div class="light-bulb yellow"></div>
+        <div class="light-bulb yellow"></div>
+    </div>
+</div>
+
+
+
+      <!-- FAQ section  -->
+   <div class="mb-5">
+      <div class="bg-dark py-5" id="FAQ">
+      <div class="container" style="max-width: 700px;">
+            <section id="faq" class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-4 text-white">Frequently Asked Questions</h2>
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqHeadingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseOne" aria-expanded="true" aria-controls="faqCollapseOne">
+                                What services do you offer?
+                            </button>
+                        </h2>
+                        <div id="faqCollapseOne" class="accordion-collapse collapse show" role="region" aria-labelledby="faqHeadingOne" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                 We provide a wide range of electrical services including installations, repairs, and inspections.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqHeadingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseTwo" aria-expanded="false" aria-controls="faqCollapseTwo">
+                                What areas do you serve?
+                            </button>
+                        </h2>
+                        <div id="faqCollapseTwo" class="accordion-collapse collapse" role="region" aria-labelledby="faqHeadingTwo" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                While we are based in Hillsborough, we serve all local surrounding areas within a 30-mile radius.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqHeadingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseThree" aria-expanded="false" aria-controls="faqCollapseThree">
+                                How can I request a quote?
+                            </button>
+                        </h2>
+                        <div id="faqCollapseThree" class="accordion-collapse collapse" role="region" aria-labelledby="faqHeadingThree" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                You can request a quote by contacting us through email or calling us directly to set up a consultation.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+   </div>
+  </div>
+
+
+
+<!-- Contact section-->
+ <section class="bg-dark mt-5" id="contact"> 
+  <div class="container px-4"> 
+    <div class="row gx-4 justify-content-center">
+     <div class="col-lg-8">
+      <h2 class="text-white">Contact us</h2> 
+      <p class="lead text-white">
+  <i class="bi bi-envelope-fill me-2"></i>
+  <a href="mailto:Gmg.electric@yahoo.com" class="text-white text-decoration-none">Gmg.electric@yahoo.com</a>
+</p>
+
+      <p class="lead text-white">
+  <i class="bi bi-telephone-fill me-2"></i>
+  <a href="tel:9083996299" class="text-white text-decoration-none">(908) 399-6299</a>
+</p>
+
+     <p class="lead text-white">
+  <i class="bi bi-instagram me-2"></i>
+  <a href="https://instagram.com/Gmg.Electric" target="_blank" class="text-white text-decoration-none">@Gmg.Electric</a>
+</p>
+
+     </div>
+      </div> 
+    </div> 
+  </section>
+
+        <!-- Footer-->
+        <footer class="py-5 bg-dark">
+            <div class="container px-4"><p class="m-0 text-center text-white">Copyright &copy; GMG Electric 2025</p></div>
+        </footer>
+
+        <!-- LOAD BOOTSTRAP JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+        <script src="js/scripts.js"></script>
+
+        
+
+        <!-- JS: toggle outlet glow in sync with animation and star reveal observer -->
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                /* Outlet glow scheduler */
+                const outlet = document.querySelector('.outlet');
+                if (outlet) {
+                    const cycle = 3200; // match animation duration in ms
+                    const glowStart = 0.55 * cycle;
+                    const glowEnd = 0.70 * cycle;
+
+                    function toggleGlowOnce() {
+                        outlet.classList.remove('glow');
+                        setTimeout(() => outlet.classList.add('glow'), glowStart);
+                        setTimeout(() => outlet.classList.remove('glow'), glowEnd);
+                    }
+                    toggleGlowOnce();
+                    setInterval(toggleGlowOnce, cycle);
+                }
+
+                /* star reveal observer (your original logic) */
+                const elements = document.querySelectorAll(".reveal-stars");
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            const stars = entry.target.querySelectorAll("i");
+                            stars.forEach((star, index) => {
+                                star.style.transitionDelay = `${index * 150}ms`;
+                            });
+                            entry.target.classList.add("animate");
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.25 });
+                elements.forEach((el) => observer.observe(el));
+            });
+
+            document.addEventListener("DOMContentLoaded", () => {
+    // Resources dropdown links
+    const resourcesLinks = document.querySelectorAll(".dropdown-item");
+
+    resourcesLinks.forEach(link => {
+        link.addEventListener("click", (e) => {
+            const breadcrumbCurrent = document.getElementById("breadcrumb-current");
+            breadcrumbCurrent.textContent = link.textContent; // update breadcrumb text
+        });
+    });
+});
+
+        </script>
+    </body>
+</html>
